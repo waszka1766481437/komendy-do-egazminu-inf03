@@ -1,0 +1,141 @@
+Przydatne komendy do inf 03
+
+-------------------HTML-------------------
+Do czego służą znaczki semantyczne:
+section -> w sumie taka złotarączka
+section -> dygresa,cytat,przypis (uzupełnienie)
+article -> samodzielna część dokumentu powina mieć header,p, footer
+wysyłanie maili: <a href="mailto:adress@email">coś</a>
+ustawienie ikony: <link rel="icon" href="fav.ico">
+pole do wpisywania tekstu:
+<textarea name="opis" rows="4" cols="50">
+tworzenei listy rozwijanej:
+<select name="nazwa">
+  <option value="opcja1">Opcja 1</option>
+  <option value="opcja2">Opcja 2</option>
+</select>
+domyślnie wyświetlana opcja:
+  <option value="opcja1" selected>Opcja 1</option>
+
+wpisywanie definicji:
+            <dl> początek definicji
+                <dt></dt> nazwa definiowanego terminu
+                <dd></dd> definicja terminu
+            </dl>
+-------------------CSS-------------------
+cień tekstu: 
+text-shadow: h-cienia v-cienia blur-radius color
+cień bloku: box-shadow: (tak samo jak w text-shadow)
+gradient:
+back-img: linear-gradient(kierunek,kol1,kol2)
+pogrugienie tekstu:
+font-weight: bold;
+Żeby ustawić elementy obok siebie:
+oba potrzebują być w innym pojemniku mieć flex left + main potrzebuje 
+overflow: auto -> jeżeli tekst się nie mieści można przewijać
+html 5 nagłówek tabeli: <thead></thead>
+html 5 ciało tabeli: <tbody></tbody>
+tym stylu listy punktowanej:
+ul{
+    list-style-type: square;
+}
+interlinia w tabeli:
+line-height: 1.5;
+Odstępy między literami: letter-spacing: n;
+pochylony tekst: font-style: italic;
+schowanie tekstu: display: none;
+obramowanie tabeli:
+border: styl, grubość, kolor
+jeżeli chcemy aby flex się układał jeden na drugim
+ flex-direction: column;
+backgroun-image: url("sciezka/do/obrazu.jpg");
+background-size: cover; -> obrazek zajmuje cały blok
+
+ANIMACJE CSS
+@keyframes nazwa-animacji {
+    from {
+        właściwość: wartość;
+    }
+    to {
+        właściwość: wartość;
+    }
+}
+przykład użycia:
+.element {
+    animation: nazwa-animacji czas trwania opcje;
+}
+@keyframes nazwa-animacji {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}(właściwosci transform mogą być rotate, scale, translateX, translateY)
+-------------------PHP-------------------
+Rozpoczęcie połączenia z bazą:
+$conn = new mysqli($host, $usuer, $password, $dbname);
+$conn->close();
+wysyłanie zapytania
+$result = $conn->query($sql);
+Wyciąganie danych z wyniku zapytania:
+while ($row = $result->fetch_assoc()) {
+    echo $row["nazwa_kolumny"];
+}
+-------------------VSC-------------------
+Jak pragnę zrobić 4 frazy na razy to 
+fraza zewnętrzna * n > fraza wewnętrzna np.
+a*4>li
+
+--------------------JS--------------------
+zaczęcie funkcji: nazwa(){}
+definiowanie elementu:
+po id
+    const ele = document.getElementById("id-elementu");
+    zmiana właściwości stylu:
+    ele.style.właściwość = "wartość";
+po clasie
+    const ele = document.querySelector('.klasa');
+pobieranie elementów listy 
+    const quote = document.querySelectorAll('.quote');
+Jak masz quote.length elementów i chcesz po wiliczeniu wszystkich
+wrócić na początek
+aktywny = (aktywny + 1) % quote.length;
+dodwania klasy do elementu
+    ele.classList.add("nazwa-klasy");
+usuwanie klasy z elementu
+    ele.classList.remove("nazwa-klasy");
+żeby się strona nie odświeżała po klinięciu w przynick
+    button type = "button"
+
+ściągnięcie wszytkich elemeów z danym selektorem
+    const elements = document.querySelectorAll('.moja-klasa');
+    chodzenie po liście 
+    if(index < elements.length - 1){
+                index++;
+            }else{
+                index = 0;
+            }
+    WAŻNE!!! indeksowanie zaczyna się od 0 a id elementów od 1;
+
+modyfikacja css przez js
+    ele.style.property = "value";
+    ! uwaga property piszemy w camelCase np. backgroundColor
+-------------------SQL-------------------
+mysql przy DELETE nie rozpozanie aliasów
+coś nie jest równe = tylko is NULL
+Losowe dane z tabeli:
+SELECT * FROM tabela ORDER BY RAND() LIMIT n;
+HAVING działa jak WHERE ale po grupowaniu
+Łączenie 3 tabel:
+join tabela1 t1 on t1.id = t2.id
+join tabela2 t2 on t2.id = t3.id
+i mamy ładnie dodane 3 tabele
+dodawanie tabeli do istniejącej bazy:
+ALTER TABLE nazwa_tabeli ADD COLUMN nazwa_kolumny typ_danych;
+Funckja zwracająca ilość dni między datami:
+DATEDIFF(data1, data2)
+funkcja zwracająca aktualną datę:
+CURRENT_DATE();
