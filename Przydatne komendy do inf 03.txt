@@ -22,19 +22,21 @@ wpisywanie definicji:
                 <dt></dt> nazwa definiowanego terminu
                 <dd></dd> definicja terminu
             </dl>
+
+html 5 nagłówek tabeli: <thead></thead>
+html 5 ciało tabeli: <tbody></tbody>
 -------------------CSS-------------------
 cień tekstu: 
-text-shadow: h-cienia v-cienia blur-radius color
+text-shadow: y-cienia x-cienia blur-radius color
 cień bloku: box-shadow: (tak samo jak w text-shadow)
 gradient:
 back-img: linear-gradient(kierunek,kol1,kol2)
 pogrugienie tekstu:
 font-weight: bold;
 Żeby ustawić elementy obok siebie:
-oba potrzebują być w innym pojemniku mieć flex left + main potrzebuje 
+oba potrzebują być w innym pojemniku mieć display:flex + main potrzebuje overflow: auto
 overflow: auto -> jeżeli tekst się nie mieści można przewijać
-html 5 nagłówek tabeli: <thead></thead>
-html 5 ciało tabeli: <tbody></tbody>
+
 tym stylu listy punktowanej:
 ul{
     list-style-type: square;
@@ -93,13 +95,13 @@ a*4>li
 zaczęcie funkcji: nazwa(){}
 definiowanie elementu:
 po id
-    const ele = document.getElementById("id-elementu");
+    $ele = document.getElementById("id-elementu");
     zmiana właściwości stylu:
     ele.style.właściwość = "wartość";
 po clasie
-    const ele = document.querySelector('.klasa');
+     $ele = document.querySelector('.klasa');
 pobieranie elementów listy 
-    const quote = document.querySelectorAll('.quote');
+   $quote = document.querySelectorAll('.quote');
 Jak masz quote.length elementów i chcesz po wiliczeniu wszystkich
 wrócić na początek
 aktywny = (aktywny + 1) % quote.length;
